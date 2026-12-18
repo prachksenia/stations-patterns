@@ -9,9 +9,12 @@ public class Main {
         registry.add(StationFactory.create(StationType.SORTING, "Гомель-Сортировочный"));
         registry.add(StationFactory.create(StationType.PASSENGER, "Гомель-Пассажирский"));
         registry.add(StationFactory.create(StationType.FREIGHT, "Речица"));
+        Station port = StationFactory.create(StationType.PORT, "Гомель-Порт");
+        registry.add(port);
 
         System.out.print(new ReportPrinter().print(registry.getStations(), "text"));
         System.out.println(new StationDescriber().describe(registry.getStations().get(0)));
+        System.out.println(new StationDescriber().describe(port));
         System.out.println("Стоимость: " + new TariffCalculator(new DiscountTariff()).calculate(15));
     }
 }

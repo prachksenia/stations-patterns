@@ -11,6 +11,8 @@ public class StationFactory {
                 return new Station(name, type, 8);
             case SORTING:
                 return new Station(name, type, 20);
+            case PORT:
+                return new Station(name, type, 12);
             default:
                 throw new IllegalArgumentException("Неизвестный тип: " + type);
         }
